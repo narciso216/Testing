@@ -1,12 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TTC78365"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f8f4">
@@ -66,11 +60,21 @@
         <div class="editor-grid">
           <div class="editor-card"><div class="editor-head"><label for="sourceLyrics"><span class="status-dot"></span>客語原文</label><button class="quiet-button" id="loadExample">載入範例 ↗</button></div><textarea id="sourceLyrics" spellcheck="false" placeholder="在這裡貼上客語歌詞…" aria-label="客語歌詞輸入"></textarea><div class="editor-foot"><label class="select-label" for="accentSelect">腔調</label><select id="accentSelect"><option value="sixian">四縣腔</option><option value="miaoli">苗栗腔</option></select><span id="sourceCount">0 字</span></div></div>
           <div class="editor-arrow" aria-hidden="true">→</div>
-          <div class="editor-card editor-card--output"><div class="editor-head"><span><span class="status-dot status-dot--blue"></span>Suno 演唱文本</span><span class="mono-label">OUTPUT</span></div><pre id="convertedLyrics" aria-live="polite">轉換後的歌詞會顯示在這裡…</pre><div class="editor-foot"><span class="conversion-hint">逐行轉換・保留段落標籤</span><span id="outputCount">0 行</span></div></div>
+          <div class="editor-card editor-card--output"><div class="editor-head output-head"><span><span class="status-dot status-dot--blue"></span>歌詞檢視</span><div class="segmented-control" role="group" aria-label="歌詞檢視模式"><button class="is-active" type="button" data-output-mode="pure" aria-pressed="true">純演唱版</button><button type="button" data-output-mode="bilingual" aria-pressed="false">雙行對照</button></div></div><pre id="convertedLyrics" aria-live="polite">轉換後的歌詞會顯示在這裡…</pre><div class="editor-foot"><span class="conversion-hint" id="outputHint">純 Suno 演唱文本・可貼入 Lyrics</span><span id="outputCount">0 行</span></div></div>
         </div>
-        <div class="action-row"><p>目前為詞彙表近似轉換；未收錄的漢字會保留原文。</p><div><button class="button button--secondary" id="copyLyrics">複製演唱文本</button><button class="button button--primary" id="copyPrompt">複製完整 AI 指令 <span>↗</span></button></div></div>
+        <div class="action-row"><p>目前為詞彙表近似轉換；未收錄的漢字會保留原文。</p><div class="action-buttons"><button class="button button--secondary" id="copyLyrics">複製演唱文本</button><button class="button button--secondary" id="copyBilingual">複製雙語對照版</button><button class="button button--secondary" id="downloadLyrics">下載 .txt 歌詞檔</button><button class="button button--primary" id="copyPrompt">複製完整 AI 指令 <span>↗</span></button></div></div>
+        <div class="draft-editor">
+          <div class="draft-editor__heading"><div><p class="eyebrow">LOCAL DRAFT</p><h3>作品資訊</h3></div><span id="draftStatus" aria-live="polite">草稿會自動暫存於此裝置</span></div>
+          <div class="draft-fields">
+            <label>歌曲名稱（選填）<input id="draftTitle" type="text" maxlength="100" placeholder="未命名客語創作"></label>
+            <label class="draft-fields__wide">Suno Style Prompt<input id="workbenchStylePrompt" type="text" maxlength="500" placeholder="例如：Hakka indie folk, warm acoustic guitar, gentle vocals, 85 bpm"></label>
+            <label class="draft-fields__wide">Suno Style Prompt 備註（選填）<input id="draftStyleNote" type="text" maxlength="300" placeholder="補充編曲、情緒或演唱方向"></label>
+          </div>
+          <div class="draft-editor__actions"><span>作品只儲存在目前瀏覽器，不會上傳。</span><button class="button button--primary" id="saveDraft">儲存至草稿匣</button></div>
+        </div>
       </div>
       <div class="rules-panel" id="rulesPanel" role="tabpanel" hidden><div class="rules-toolbar"><span>完整 AI 轉換指令與原則</span><button class="quiet-button" id="copyRules">一鍵複製全部規則</button></div><pre id="rulesText"></pre></div>
+      <section class="draft-library" aria-labelledby="draftLibraryTitle"><div class="draft-library__heading"><div><p class="eyebrow">MY HAKKA SONGS</p><h3 id="draftLibraryTitle">我的客語創作草稿匣</h3></div><span id="draftCount">0 件作品</span></div><div class="draft-empty" id="draftEmpty">尚未儲存任何草稿，完成上方轉換後點擊「儲存至草稿匣」即可建立你的客語創作庫</div><div class="draft-grid" id="draftGrid"></div></section>
     </section>
 
     <section class="section inspiration-section" id="inspiration">
