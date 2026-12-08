@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <meta name="description" content="客語拼音對照、Suno 演唱文本轉換與客家音樂創作靈感工作台。">
+  <title>山線 Studio — 客語拼音與創作靈感</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="山線 Studio 首頁"><span class="brand__mark">山</span><span>山線 <span class="brand__light">STUDIO</span></span></a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#dictionary">拼音對照</a><a href="#workbench">轉換工作台</a><a href="#inspiration">創作靈感</a>
+    </nav>
+    <span class="header-note"><i></i> 客語 × AI 音樂</span>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero__copy">
+        <p class="eyebrow"><span>HAKKA LANGUAGE · MUSIC LAB</span><span class="eyebrow__line"></span> 01 / 03</p>
+        <h1>讓客語的聲音，<br><em>唱進新的日常。</em></h1>
+        <p class="hero__description">從一個音節開始，探索客語拼音與 AI 歌曲創作的可能。為熟悉的話語，找到新的旋律。</p>
+        <a class="text-link" href="#workbench">開始探索 <span aria-hidden="true">↘</span></a>
+      </div>
+      <div class="hero__art" aria-label="山巒與月亮的抽象插畫" role="img">
+        <span class="art__sun"></span><span class="art__label">苗栗・山線<br>24° 33′ N</span>
+        <svg viewBox="0 0 620 360" aria-hidden="true"><path class="hill hill--back" d="M0 247 93 150l54 57 92-133 80 111 67-79 80 112 56-42 98 75v109H0z"/><path class="hill hill--front" d="m0 291 115-89 66 48 114-111 82 89 88-51 155 103v80H0z"/><path class="hill hill--dark" d="m0 323 91-50 92 35 88-65 116 56 84-36 149 66v31H0z"/><path class="river" d="M334 260c-38 37-21 54 6 66s27 22 12 34"/></svg>
+        <span class="art__caption">山嵐攬月・山歌新調</span>
+      </div>
+      <div class="hero__footer"><span>01 — 語音探索</span><span>四縣腔 · 苗栗腔</span><span>向下捲動 ↓</span></div>
+    </section>
+
+    <section class="section dictionary-section" id="dictionary">
+      <div class="section-heading"><div><p class="eyebrow">01 / PHONETIC INDEX</p><h2>拼音對照</h2></div><p>搜尋常用詞彙，看看客語聲音如何<br class="desktop-only">轉化成適合演唱的多國拼寫。</p></div>
+      <div class="dictionary-panel">
+        <div class="dictionary-toolbar"><label class="search-box"><span aria-hidden="true">⌕</span><input id="dictionarySearch" type="search" placeholder="搜尋漢字、客語拼音或演唱拼寫" autocomplete="off"><button class="search-clear" id="clearDictionarySearch" type="button" aria-label="清除搜尋" title="清除搜尋" hidden>×</button><kbd>⌘ K</kbd></label></div>
+        <div class="filter-list" id="filterList" aria-label="詞彙分類篩選"></div>
+        <div class="conversion-card" id="conversionCard" aria-live="polite" hidden><div><span class="conversion-card__eyebrow">即時規則換算</span><span class="conversion-card__source" id="conversionSource"></span></div><div class="conversion-card__result"><span id="conversionResult"></span><button class="icon-button" id="copyConversion" type="button" aria-label="複製換算拼寫">⧉</button></div></div>
+        <div class="table-scroll"><table class="dictionary-table"><thead><tr><th>漢字 / 詞彙</th><th>客語拼音</th><th>腔調</th><th>Suno 演唱拼寫</th><th>分類</th><th>發音提示</th><th>操作</th></tr></thead><tbody id="dictionaryBody"></tbody></table></div>
+        <div class="dictionary-empty" id="dictionaryEmpty" hidden><p>字典暫無收錄此漢字，建議前往 GoHakka 客語字典查詢客語拼音後，再將拼音貼入此搜尋框即可自動換算！</p><a class="dictionary-link-button" href="https://gohakka.org/" target="_blank" rel="noopener noreferrer">GoHakka 客語字典 <span>↗</span></a></div>
+        <p class="table-note" id="resultCount" aria-live="polite"></p>
+        <div class="dictionary-help">查不到特定客語漢字或四縣／苗栗腔拼音？ <a href="https://gohakka.org/" target="_blank" rel="noopener noreferrer">前往教育部／客委會客語字典 GoHakka ↗</a></div>
+      </div>
+      <p class="accuracy-note"><span>ⓘ</span> 演唱拼寫是輔助創作的近似標記，非標準拼音系統；實際讀音請以熟悉的腔調與說話者為準。</p>
+    </section>
+
+    <section class="section workbench-section" id="workbench">
+      <div class="section-heading"><div><p class="eyebrow">02 / SUNO WORKBENCH</p><h2>演唱文本工作台</h2></div><p>輸入客語歌詞，轉換成更容易被 AI<br class="desktop-only">歌唱模型讀出的拼寫形式。</p></div>
+      <div class="workbench-tabs" role="tablist" aria-label="工作台模式"><button class="tab is-active" role="tab" aria-selected="true" data-tab="convert">歌詞轉換</button><button class="tab" role="tab" aria-selected="false" data-tab="rules">轉換原則</button></div>
+      <div class="workbench-content" id="convertPanel" role="tabpanel">
+        <p class="workbench-dictionary-help">不確定客語字詞寫法或拼音？ <a href="https://gohakka.org/" target="_blank" rel="noopener noreferrer">前往 GoHakka 查詢客語字詞 ↗</a></p>
+        <div class="editor-grid">
+          <div class="editor-card"><div class="editor-head"><label for="sourceLyrics"><span class="status-dot"></span>客語原文</label><button class="quiet-button" id="loadExample">載入範例 ↗</button></div><textarea id="sourceLyrics" spellcheck="false" placeholder="在這裡貼上客語歌詞…" aria-label="客語歌詞輸入"></textarea><div class="editor-foot"><label class="select-label" for="accentSelect">腔調</label><select id="accentSelect"><option value="sixian">四縣腔</option><option value="miaoli">苗栗腔</option></select><span id="sourceCount">0 字</span></div></div>
+          <div class="editor-arrow" aria-hidden="true">→</div>
+          <div class="editor-card editor-card--output"><div class="editor-head"><span><span class="status-dot status-dot--blue"></span>Suno 演唱文本</span><span class="mono-label">OUTPUT</span></div><pre id="convertedLyrics" aria-live="polite">轉換後的歌詞會顯示在這裡…</pre><div class="editor-foot"><span class="conversion-hint">逐行轉換・保留段落標籤</span><span id="outputCount">0 行</span></div></div>
+        </div>
+        <div class="action-row"><p>目前為詞彙表近似轉換；未收錄的漢字會保留原文。</p><div><button class="button button--secondary" id="copyLyrics">複製演唱文本</button><button class="button button--primary" id="copyPrompt">複製完整 AI 指令 <span>↗</span></button></div></div>
+      </div>
+      <div class="rules-panel" id="rulesPanel" role="tabpanel" hidden><div class="rules-toolbar"><span>完整 AI 轉換指令與原則</span><button class="quiet-button" id="copyRules">一鍵複製全部規則</button></div><pre id="rulesText"></pre></div>
+    </section>
+
+    <section class="section inspiration-section" id="inspiration">
+      <div class="section-heading"><div><p class="eyebrow">03 / SONGWRITING SEEDS</p><h2>靈感，正在發芽。</h2></div><p>選擇一個意象，讓旋律從山城<br class="desktop-only">的生活風景慢慢長出來。</p></div>
+      <div class="generator-layout">
+        <form class="generator-controls" id="ideaForm"><div class="form-heading"><span>01—03</span><span>設定創作方向</span></div><label for="ideaAccent">腔調<select id="ideaAccent"><option>四縣腔</option><option>苗栗腔</option></select></label><label for="ideaTheme">主題意象<select id="ideaTheme"><option>山城煙火氣</option><option>夜合花與月光</option><option>老屋與茶香</option><option>離鄉遊子</option><option>客家山歌新唱</option><option>奇幻民俗傳說</option></select></label><label for="ideaGenre">曲風 Genre<select id="ideaGenre"><option>Lo-fi 民謠</option><option>獨立流行 Indie Pop</option><option>City Pop</option><option>抒情鋼琴</option><option>迷幻電子</option><option>傳統八音融合現代節拍</option></select></label><button class="button button--primary generate-button" type="submit">產生創作靈感 <span>✳</span></button><p class="form-note">每次抽卡，都會有不同的風景。</p></form>
+        <article class="idea-result" aria-live="polite"><div class="idea-result__top"><span class="eyebrow">YOUR NEXT SONG</span><span class="idea-number" id="ideaNumber">NO. 001</span></div><h3 id="ideaTitle">月光下的夜合香</h3><p class="idea-concept" id="ideaConcept">在老屋的窗邊，夜合花開得很慢。把記憶裡阿婆哼的山歌，唱給遠方的自己聽。</p><div class="idea-block"><div class="idea-block__label">SUNO STYLE OF MUSIC <button class="icon-button" id="copyStyle" aria-label="複製音樂風格">⧉</button></div><p class="style-prompt" id="stylePrompt">Hakka indie folk, warm acoustic guitar, gentle female vocals, nostalgic atmosphere, 85 bpm</p></div><div class="idea-block lyric-block"><div class="idea-block__label">歌詞片段 <button class="icon-button" id="copyIdeaLyrics" aria-label="複製示範歌詞">⧉</button></div><pre id="ideaLyrics"></pre></div><p class="idea-footnote">拼音為創作示例，請依實際腔調校正。</p></article>
+      </div>
+      <div class="inspiration-library"><div class="library-heading"><div><p class="eyebrow">THE IDEA LIBRARY</p><h3>靈感收藏</h3></div><span>挑一張卡片，開始寫歌 ↗</span></div><div class="template-grid" id="templateGrid"></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand" href="#top"><span class="brand__mark">山</span><span>山線 <span class="brand__light">STUDIO</span></span></a><p>讓語言繼續生長，讓歌聲找到新的路。</p><span>MADE WITH CARE · 2026</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
